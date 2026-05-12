@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATHUL BABU M - JavaScript Tasks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top left, #fff5e1 0%, #f9dec4 25%, #f2d1b2 60%, #f5e5d4 100%);
+            color: #5b3d22;
+            padding: 24px;
+        }
+
+        .page-shell {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: grid;
+            gap: 26px;
+        }
+
+        .hero {
+            background: rgba(255, 250, 244, 0.9);
+            border: 1px solid rgba(198, 146, 94, 0.35);
+            border-radius: 28px;
+            padding: 34px 32px;
+            box-shadow: 0 22px 42px rgba(151, 104, 51, 0.14);
+            animation: floatIn 0.8s ease both;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 44px;
+            color: #8c5a33;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #6a4c32;
+            max-width: 760px;
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .task-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(210, 155, 88, 0.28);
+            border-radius: 24px;
+            padding: 24px 22px;
+            box-shadow: 0 18px 30px rgba(160, 102, 52, 0.12);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            animation: rise 0.7s ease both;
+        }
+
+        .task-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(255, 238, 213, 0.75), transparent 45%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 44px rgba(160, 102, 52, 0.18);
+        }
+
+        .task-card:hover::before {
+            opacity: 1;
+        }
+
+        .task-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f4bc7c 0%, #f7d2a0 100%);
+            color: #7c4e24;
+            font-weight: 700;
+            margin-bottom: 18px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+        }
+
+        .task-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #7b4d28;
+            line-height: 1.4;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .task-desc {
+            color: #69503a;
+            line-height: 1.75;
+            font-size: 15px;
+        }
+
+        .task-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .task-link,
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            border-radius: 16px;
+            border: none;
+            text-decoration: none;
+            color: #5e3d24;
+            background: rgba(248, 211, 150, 0.98);
+            font-weight: 600;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .task-link:hover,
+        .back-link:hover {
+            transform: translateY(-1px);
+            background: rgba(243, 197, 123, 0.98);
+        }
+
+        .tasks-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 860px) {
+            .task-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 18px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <section class="hero">
+            <h1>JavaScript Task Collection</h1>
+            <p>Each task is presented in a warm, animated card so you can click through the list from your profile page and easily identify the assignment you want to work on.</p>
+        </section>
+
+        <section class="task-grid">
+            <article class="task-card" style="animation-delay: 0s;">
+                <div class="task-number">1</div>
+                <div class="task-title">Reverse a string</div>
+                <div class="task-desc">Create an input box for users to enter a string and show the reversed result.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.05s;">
+                <div class="task-number">2</div>
+                <div class="task-title">Extract 3rd and 4th characters</div>
+                <div class="task-desc">Take user input and return only the third and fourth characters from the string.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.1s;">
+                <div class="task-number">3</div>
+                <div class="task-title">Toggle case</div>
+                <div class="task-desc">Build a converter that switches uppercase letters to lowercase and vice versa.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.15s;">
+                <div class="task-number">4</div>
+                <div class="task-title">Find substring location</div>
+                <div class="task-desc">Locate the position of a substring inside a larger string and display the result.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.2s;">
+                <div class="task-number">5</div>
+                <div class="task-title">Count special characters</div>
+                <div class="task-desc">Analyze a string and count all special characters present.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.25s;">
+                <div class="task-number">6</div>
+                <div class="task-title">Find repeated characters</div>
+                <div class="task-desc">Accept a word from the user and identify any repeated letters.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.3s;">
+                <div class="task-number">7</div>
+                <div class="task-title">Create number array</div>
+                <div class="task-desc">Build an array of numbers and display it on the page.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.35s;">
+                <div class="task-number">8</div>
+                <div class="task-title">Find last array element</div>
+                <div class="task-desc">Use a popup or result area to show the last item from an array.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.4s;">
+                <div class="task-number">9</div>
+                <div class="task-title">Find 10th string character</div>
+                <div class="task-desc">Show the tenth character from a string using a popup or display element.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.45s;">
+                <div class="task-number">10</div>
+                <div class="task-title">Merge two arrays</div>
+                <div class="task-desc">Combine two arrays into one and display the merged result.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.5s;">
+                <div class="task-number">11</div>
+                <div class="task-title">Find max and min in array</div>
+                <div class="task-desc">Identify the largest and smallest numbers in an array.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.55s;">
+                <div class="task-number">12</div>
+                <div class="task-title">Splice insert elements</div>
+                <div class="task-desc">Insert values into an array at a specific index with splice.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.6s;">
+                <div class="task-number">13</div>
+                <div class="task-title">Convert to array</div>
+                <div class="task-desc">Convert a string or comma-separated input into an array structure.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.65s;">
+                <div class="task-number">14</div>
+                <div class="task-title">Validate email format</div>
+                <div class="task-desc">Check whether the entered email address format is valid.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.7s;">
+                <div class="task-number">15</div>
+                <div class="task-title">Validate mobile digits</div>
+                <div class="task-desc">Confirm that a mobile number contains the correct number of digits.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.75s;">
+                <div class="task-number">16</div>
+                <div class="task-title">Signup form</div>
+                <div class="task-desc">Build a sign-up form with submit and reset buttons.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.8s;">
+                <div class="task-number">17</div>
+                <div class="task-title">Display submitted data</div>
+                <div class="task-desc">Show the data entered in the form inside a result section.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.85s;">
+                <div class="task-number">18</div>
+                <div class="task-title">Prevent invalid submit</div>
+                <div class="task-desc">Stop form submission when validation requirements fail.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.9s;">
+                <div class="task-number">19</div>
+                <div class="task-title">Create person object</div>
+                <div class="task-desc">Define a person object with name, age, and gender properties.</div>
+            </article>
+
+            <article class="task-card" style="animation-delay: 0.95s;">
+                <div class="task-number">20</div>
+                <div class="task-title">Display object properties</div>
+                <div class="task-desc">Loop through an object and display its properties on the page.</div>
+            </article>
+        </section>
+
+        <div class="tasks-footer">
+            <a href="index.html" class="back-link">← Back to Profile</a>
+        </div>
+    </div>
+</body>
+</html>
